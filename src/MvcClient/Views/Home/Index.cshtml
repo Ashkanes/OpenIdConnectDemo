@@ -1,0 +1,138 @@
+﻿@model MvcClient.Models.ProfileViewModel
+@{
+    ViewData["Title"] = "خانه";
+}
+
+@if (!Model.IsAuthenticated)
+{
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4 p-md-5 text-center">
+                    <h1 class="h3 mb-3">ورود با OpenID Connect</h1>
+                    <p class="text-muted mb-4">
+                        هنوز وارد نشده‌اید. با زدن دکمه‌ی زیر به <strong>AuthServer</strong> می‌روید،
+                        آنجا لاگین می‌کنید و سپس با یک Authorization Code به این سایت برمی‌گردید.
+                    </p>
+
+                    <div class="row g-2 text-start mb-4">
+                        <div class="col-md-3"><div class="step">1. Redirect به <code>/connect/authorize</code></div></div>
+                        <div class="col-md-3"><div class="step">2. ورود کاربر در AuthServer</div></div>
+                        <div class="col-md-3"><div class="step">3. بازگشت با <code>code</code></div></div>
+                        <div class="col-md-3"><div class="step">4. تبدیل کد به توکن (PKCE)</div></div>
+                    </div>
+
+                    <a class="btn btn-primary btn-lg px-4" asp-controller="Account" asp-action="Login">
+                        ورود با AuthServer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div>
+            <h1 class="h4 mb-1">خوش آمدید، @User.Identity!.Name 👋</h1>
+            <div class="text-muted small">
+                شما با موفقیت از طریق OpenID Connect احراز هویت شدید.
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-primary" asp-controller="Home" asp-action="CallApi">فراخوانی API (identity)</a>
+            <a class="btn btn-outline-primary" asp-controller="Home" asp-action="CallApi" asp-route-endpoint="products">
+                فراخوانی API (products)
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white fw-bold">هویت فعلی (کوکی + userinfo)</div>
+                <div class="card-body p-0">
+                    <table class="table table-sm table-hover mb-0 claim-table">
+                        <tbody>
+                            @foreach (var claim in Model.Claims)
+                            {
+                                <tr>
+                                    <td class="ps-3">@claim.Type</td>
+                                    <td>@claim.Value</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-header bg-white fw-bold">توکن‌ها</div>
+                <div class="card-body">
+                    <dl class="row small mb-3">
+                        <dt class="col-sm-3">access_token</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.AccessToken is not null) { <span class="badge text-bg-success">دریافت شد</span> }
+                            else { <span class="badge text-bg-secondary">ندارد</span> }
+                        </dd>
+
+                        <dt class="col-sm-3">id_token</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.IdToken is not null) { <span class="badge text-bg-success">دریافت شد</span> }
+                            else { <span class="badge text-bg-secondary">ندارد</span> }
+                        </dd>
+
+                        <dt class="col-sm-3">refresh_token</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.RefreshToken is not null) { <span class="badge text-bg-success">دریافت شد</span> }
+                            else { <span class="badge text-bg-secondary">ندارد</span> }
+                        </dd>
+
+                        <dt class="col-sm-3">انقضا</dt>
+                        <dd class="col-sm-9" style="direction:ltr">@Model.ExpiresAt</dd>
+                    </dl>
+
+                    <details class="mb-2">
+                        <summary class="fw-semibold">id_token (decode شده)</summary>
+                        <table class="table table-sm mt-2 claim-table">
+                            <tbody>
+                                @foreach (var claim in Model.IdTokenClaims)
+                                {
+                                    <tr><td>@claim.Type</td><td>@claim.Value</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </details>
+
+                    <details class="mb-2">
+                        <summary class="fw-semibold">access_token (decode شده)</summary>
+                        <table class="table table-sm mt-2 claim-table">
+                            <tbody>
+                                @foreach (var claim in Model.AccessTokenClaims)
+                                {
+                                    <tr><td>@claim.Type</td><td>@claim.Value</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </details>
+
+                    <details>
+                        <summary class="fw-semibold">توکن خام</summary>
+                        @if (Model.IdToken is not null)
+                        {
+                            <div class="mt-2 small text-muted">id_token</div>
+                            <div class="token-box">@Model.IdToken</div>
+                        }
+                        @if (Model.AccessToken is not null)
+                        {
+                            <div class="mt-2 small text-muted">access_token</div>
+                            <div class="token-box">@Model.AccessToken</div>
+                        }
+                    </details>
+                </div>
+            </div>
+        </div>
+    </div>
+}

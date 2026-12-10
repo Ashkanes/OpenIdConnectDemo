@@ -1,0 +1,30 @@
+@page "/connect/logout"
+@model AuthServer.Pages.LogoutModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>خروج — AuthServer</title>
+    <link rel="stylesheet" href="~/site.css" />
+</head>
+<body>
+    <main class="card">
+        <div class="brand">🔐 AuthServer</div>
+        <h1>خروج از حساب</h1>
+        <p class="muted">آیا می‌خواهید از حساب خود خارج شوید؟</p>
+        <form method="post" asp-antiforgery="true">
+            @foreach (var parameter in Request.Query)
+            {
+                foreach (var value in parameter.Value)
+                {
+                    <input type="hidden" name="@parameter.Key" value="@value" />
+                }
+            }
+            <button type="submit">بله، خارج شو</button>
+        </form>
+    </main>
+</body>
+</html>

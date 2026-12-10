@@ -1,0 +1,62 @@
+@page "/connect/authorize"
+@model AuthServer.Pages.AuthorizeModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ورود — AuthServer</title>
+    <link rel="stylesheet" href="~/site.css" />
+</head>
+<body>
+    <main class="card">
+        <div class="brand">🔐 AuthServer</div>
+        <h1>ورود به حساب کاربری</h1>
+        <p class="muted">
+            برنامه <code>@Model.ClientId</code> می‌خواهد با هویت شما وارد شود.
+        </p>
+
+        <div class="scopes">
+            <span class="muted">دسترسی‌های درخواستی:</span>
+            @foreach (var scope in Model.Scopes)
+            {
+                <span class="chip">@scope</span>
+            }
+        </div>
+
+        @if (Model.Error is not null)
+        {
+            <div class="error">@Model.Error</div>
+        }
+
+        <form method="post" asp-antiforgery="true">
+            @* OpenIddict در POST، پارامترها را از body می‌خواند؛ پس پارامترهای
+               OIDC موجود در query string را داخل فرم تکرار می‌کنیم. *@
+            @foreach (var parameter in Request.Query)
+            {
+                foreach (var value in parameter.Value)
+                {
+                    <input type="hidden" name="@parameter.Key" value="@value" />
+                }
+            }
+
+            <label for="Username">نام کاربری</label>
+            <input id="Username" name="Username" value="@Model.Username" autocomplete="username" autofocus />
+
+            <label for="Password">رمز عبور</label>
+            <input id="Password" name="Password" type="password" autocomplete="current-password" />
+
+            <button type="submit">ورود و صدور کد مجوز</button>
+        </form>
+
+        <p class="hint">
+            کاربران تست:<br />
+            <code>alice</code> / <code>Passw0rd!</code> — نقش admin<br />
+            <code>bob</code> / <code>Passw0rd!</code> — نقش user
+        </p>
+    </main>
+</body>
+</html>

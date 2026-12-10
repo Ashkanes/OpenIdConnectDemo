@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "فراخوانی API";
+    var endpoint = ViewData["Endpoint"] as string ?? "identity";
+    var status = ViewData["Status"] as string ?? "-";
+    var json = ViewData["Json"] as string ?? "";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-1">پاسخ API</h1>
+        <div class="text-muted small">
+            درخواست به <code>https://localhost:7003/@endpoint</code> با هدر
+            <code>Authorization: Bearer &lt;access_token&gt;</code>
+        </div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">بازگشت</a>
+</div>
+
+<div class="mb-2">
+    <span class="badge text-bg-dark">وضعیت: @status</span>
+</div>
+
+<pre class="token-box" style="max-height: 480px">@json</pre>

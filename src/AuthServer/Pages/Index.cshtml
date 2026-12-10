@@ -1,0 +1,33 @@
+@page
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <title>AuthServer — سرور هویت</title>
+    <link rel="stylesheet" href="~/site.css" />
+</head>
+<body>
+    <main class="card">
+        <div class="brand">🔐 AuthServer</div>
+        <h1>سرور هویت (OpenID Provider)</h1>
+        <p class="muted">این پروژه با OpenIddict پیاده‌سازی شده است.</p>
+
+        <h2>Endpoint های مهم</h2>
+        <ul class="links">
+            <li><a href="/.well-known/openid-configuration">/.well-known/openid-configuration</a> — Discovery</li>
+            <li><a href="/.well-known/jwks">/.well-known/jwks</a> — کلیدهای عمومی امضا</li>
+            <li><code>/connect/authorize</code> — ورود و صدور کد</li>
+            <li><code>/connect/token</code> — تبدیل کد به توکن</li>
+            <li><code>/connect/userinfo</code> — اطلاعات کاربر با Bearer Token</li>
+            <li><code>/connect/logout</code> — خروج (End Session)</li>
+        </ul>
+
+        <p class="hint">
+            کلاینت‌های ثبت‌شده: <code>mvc-client</code> و <code>service-client</code>
+        </p>
+    </main>
+</body>
+</html>

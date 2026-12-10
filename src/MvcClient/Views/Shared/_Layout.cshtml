@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MvcClient</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body {
+            font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif;
+            background: #f6f8fb;
+        }
+        .token-box {
+            direction: ltr;
+            text-align: left;
+            font-size: .75rem;
+            word-break: break-all;
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 12px;
+            max-height: 180px;
+            overflow: auto;
+        }
+        .claim-table td:first-child {
+            font-family: Consolas, monospace;
+            direction: ltr;
+            white-space: nowrap;
+            color: #1d4ed8;
+        }
+        .claim-table td:last-child {
+            direction: ltr;
+            font-family: Consolas, monospace;
+            word-break: break-all;
+        }
+        .step {
+            border-right: 4px solid #2563eb;
+            background: #eff6ff;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: .82rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-light bg-white border-bottom box-shadow mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    🧩 MvcClient
+                </a>
+                <div class="d-flex align-items-center gap-2">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <span class="text-muted small">@User.Identity.Name</span>
+                        <form asp-controller="Home" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">خروج</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Login">ورود</a>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container pb-4">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top text-muted py-3 mt-4">
+        <div class="container small">
+            کلاینت نمونه‌ی OpenID Connect — AuthServer روی
+            <code>https://localhost:7001</code>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
